@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nullify-ai-critic"
+version = "0.1.0"
+description = "Nullify: AI that argues back. An adversarial verification layer for AI agents."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Nullify contributors" }]
+keywords = ["mcp", "ai", "verification", "fact-checking", "nli", "agents"]
+dependencies = [
+  "beautifulsoup4>=4.12",
+  "mcp>=1.2",
+  "pydantic>=2.7",
+  "rapidfuzz>=3.9",
+  "requests>=2.32",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+nullify = "nullify.cli:app"
+nullify-mcp = "nullify.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nullify"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
